@@ -80,6 +80,10 @@ const discographySwiper = new Swiper(".txt_discography", {
         nextEl: ".txt_discography .swiper-button-next",
         prevEl: ".txt_discography .swiper-button-prev",
     },
+    autoplay: {
+        delay: 1800,
+        disableOnInteraction: false,
+    },
 
     on: {
         init: function () {

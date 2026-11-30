@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getTextElements(panel) {
         const selector =
-            window.innerWidth <= 480
+            window.innerWidth <= 786
                 ? ".project .number, .project .info, .project .view, .project img"
                 : ".project .number, .project .info, .project .view";
 

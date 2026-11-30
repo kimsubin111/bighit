@@ -225,14 +225,7 @@ body.menu_open {
     display: none;
 }
 
-@media (max-width: 786px) {
-}
-
-/* ------------------------------ */
-/* 786px 이하 */
-/* ------------------------------ */
-
-@media (max-width: 786px) {
+@media (max-width: 768px) {
     /* 기본 헤더 */
     #header .header_inner {
         justify-content: space-between;

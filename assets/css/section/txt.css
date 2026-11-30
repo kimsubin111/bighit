@@ -806,7 +806,7 @@ strong {
         display: none;
     }
     #footer .arrow {
-        width: clamp(30px, 6vw, 46px);
+        width: clamp(30px, 6vw, 35px);
         height: auto;
     }
 }

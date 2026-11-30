@@ -20,7 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const awardMedia = gsap.matchMedia();
 
-awardMedia.add("(min-width: 769px)", (context) => {
+awardMedia.add("(min-width: 769px)", () => {
     const awardTitle = document.querySelector(".award-title");
     const awardLeft = document.querySelector(".award-word.left");
     const awardRight = document.querySelector(".award-word.right");
@@ -47,6 +47,8 @@ awardMedia.add("(min-width: 769px)", (context) => {
     const originalTop = awardPaperWindow.style.top;
     const originalHeight = awardReveal.style.height;
 
+    let awardContext;
+
     function updateAwards() {
         // 01. 가로선의 실제 위치 계산
         const stageRect = awardStage.getBoundingClientRect();
@@ -63,79 +65,104 @@ awardMedia.add("(min-width: 769px)", (context) => {
         awardReveal.style.height = `${revealHeight + paperHeight}px`;
     }
 
-    context.add("setupAwards", () => {
+    function setupAwards() {
         updateAwards();
 
-        gsap.set(awardLine, {
-            flexGrow: 0,
-            flexBasis: "0px",
+        awardContext = gsap.context(() => {
+            gsap.set(awardLine, {
+                flexGrow: 0,
+                flexBasis: "0px",
+            });
+
+            /* 종이 초기 상태 */
+            gsap.set(awardPaper, {
+                clipPath: "inset(0% -50% 100% -50%)",
+            });
+
+            // 03. 펼쳐지는 동안 장면 고정
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: awardReveal,
+                    start: "top top",
+                    end: () => `+=${window.innerHeight * 0.45}`,
+                    scrub: 1,
+                    pin: awardStage,
+                    pinSpacing: true,
+                    invalidateOnRefresh: true,
+                },
+            });
+
+            // 04. 선이 먼저 길어짐
+            tl.to(
+                awardLine,
+                {
+                    flexGrow: 1,
+                    duration: 1.5,
+                    ease: "power2.inOut",
+                },
+                0,
+            );
+
+            // 05. 선이 펼쳐진 다음 종이가 내려옴
+            tl.to(
+                awardPaper,
+                {
+                    clipPath: "inset(0% -50% 0% -50%)",
+                    duration: 1,
+                    ease: "none",
+                },
+                1.7,
+            );
+
+            // 06. 종이가 완전히 펼쳐지면 클리핑 해제
+            tl.set(awardPaper, {
+                clipPath: "none",
+            });
         });
-
-        gsap.set(awardPaper, {
-            clipPath: "inset(0 0 100% 0)",
-        });
-
-        // 03. 펼쳐지는 동안 장면 고정
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: awardReveal,
-                start: "top top",
-                end: () => `+=${window.innerHeight * 0.45}`,
-                scrub: 1,
-                pin: awardStage,
-                pinSpacing: true,
-                invalidateOnRefresh: true,
-            },
-        });
-
-        // 04. 선이 먼저 길어짐
-        tl.to(
-            awardLine,
-            {
-                flexGrow: 1,
-                duration: 1.5,
-                ease: "power2.inOut",
-            },
-            0,
-        );
-
-        // 05. 선이 펼쳐진 다음 종이가 내려옴
-        tl.to(
-            awardPaper,
-            {
-                clipPath: "inset(0 0 0% 0)",
-                duration: 1,
-                ease: "none",
-            },
-            1.7,
-        );
 
         ScrollTrigger.refresh();
-    });
+    }
 
     // 이미지 로딩 확인
     if (awardImg.complete && awardImg.naturalHeight > 0) {
-        context.setupAwards();
+        setupAwards();
     } else {
-        awardImg.addEventListener("load", context.setupAwards, {
+        awardImg.addEventListener("load", setupAwards, {
             once: true,
         });
     }
 
     // 화면 크기 변경
     function resizeAwards() {
+        if (!awardContext) return;
+
         updateAwards();
         ScrollTrigger.refresh();
     }
 
     window.addEventListener("resize", resizeAwards);
 
-    // 768px 이하에서 설정 초기화
+    // 768px 이하에서 기존 애니메이션 및 설정 해제
     return () => {
-        awardImg.removeEventListener("load", context.setupAwards);
+        awardImg.removeEventListener("load", setupAwards);
         window.removeEventListener("resize", resizeAwards);
+
+        if (awardContext) {
+            awardContext.revert();
+        }
 
         awardPaperWindow.style.top = originalTop;
         awardReveal.style.height = originalHeight;
     };
+});
+
+// 768px 이하에서는 애니메이션 없이 표시
+awardMedia.add("(max-width: 768px)", () => {
+    gsap.set(".award-line", {
+        flexGrow: 1,
+    });
+
+    gsap.set(".award-paper", {
+        clipPath: "none",
+    });
 });

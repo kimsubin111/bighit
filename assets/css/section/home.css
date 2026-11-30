@@ -254,7 +254,7 @@ a:hover {
     opacity: 1;
 }
 
-/* 기존 배너 하단 로고 */
+/* 배너 하단 로고 */
 #banner .banner_logos {
     position: absolute;
 
@@ -267,6 +267,8 @@ a:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    min-height: clamp(45px, 4.6875vw, 90px);
 
     pointer-events: none;
 }
@@ -314,14 +316,30 @@ a:hover {
     stroke-width: 0.8px;
 }
 
+#banner .bottom_logo1 {
+    justify-self: start;
+}
+
+/* TXT */
 /* TXT */
 #banner .bottom_logo2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
     width: auto;
     height: clamp(45px, 4.6875vw, 90px);
 }
 
 #banner .bottom_logo2 path {
     stroke-width: 0.3px;
+}
+
+/* cortis */
+#banner .bottom_logo3 {
+    justify-self: end;
 }
 
 /* BTS 호버 */
@@ -337,6 +355,78 @@ a:hover {
 /* CORTIS 호버 */
 #banner:has(.circle_wrap:nth-child(3):hover) .bottom_logo:not(.bottom_logo3) {
     opacity: 0;
+}
+
+/* banner - pulse ring */
+#banner .circle_wrap::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+
+    border: 1px solid #fff;
+    border-radius: 50%;
+
+    mix-blend-mode: difference;
+    pointer-events: none;
+
+    opacity: 0;
+    animation: circlePulse 3.6s ease-out infinite;
+    transition: opacity 0.3s ease;
+}
+
+/* 순차적으로 펄스 */
+#banner .circle_wrap:nth-child(1)::after {
+    animation-delay: 0s;
+}
+
+#banner .circle_wrap:nth-child(2)::after {
+    animation-delay: 0.9s;
+}
+
+#banner .circle_wrap:nth-child(3)::after {
+    animation-delay: 1.8s;
+}
+
+@keyframes circlePulse {
+    0% {
+        transform: scale(0.94);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    55% {
+        transform: scale(1.18);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.18);
+        opacity: 0;
+    }
+}
+
+/* 호버 중에는 링 숨김 */
+#banner:has(.circle_wrap:hover) .circle_wrap::after {
+    animation: none;
+    opacity: 0;
+}
+
+/* 터치 기기에서는 제거 */
+@media (hover: none), (pointer: coarse) {
+    #banner .circle_wrap::after {
+        display: none;
+    }
+}
+
+/* 모션 감소 설정 대응 */
+@media (prefers-reduced-motion: reduce) {
+    #banner .circle_wrap::after {
+        animation: none;
+        opacity: 0.35;
+    }
 }
 
 /* 화면 높이가 낮을 때 */

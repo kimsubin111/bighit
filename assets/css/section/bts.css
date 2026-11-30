@@ -411,12 +411,13 @@ body {
     height: 100vh;
     overflow: visible;
 }
+
 .award-stage > .container {
     position: relative;
     height: 100%;
 }
-/* AWARDS MAIN TITLE */
 
+/* AWARDS MAIN TITLE */
 .award-main-title {
     position: absolute;
     top: 18%;
@@ -431,8 +432,8 @@ body {
     color: var(--btsBg);
     z-index: 5;
 }
-/* 제목과 선 */
 
+/* 제목과 선 */
 .award-title {
     position: absolute;
     top: 38%;
@@ -465,7 +466,6 @@ body {
 }
 
 /* 종이 */
-
 .award-paper-window {
     position: absolute;
     top: 0;
@@ -488,6 +488,35 @@ body {
     width: 100%;
     height: auto;
     max-width: none;
+}
+
+/* AWARDS - Three.js */
+@media screen and (min-width: 769px) {
+    #awards,
+    .awardReveal,
+    .award-stage,
+    .award-paper-window {
+        overflow: visible;
+    }
+
+    .award-paper {
+        overflow: visible;
+        clip-path: inset(0% -50% 100% -50%);
+    }
+
+    .award-paper canvas {
+        position: absolute;
+        display: block;
+
+        max-width: none;
+        max-height: none;
+
+        pointer-events: none;
+    }
+
+    .award-paper.is-three-ready img {
+        opacity: 0;
+    }
 }
 
 /* footer */

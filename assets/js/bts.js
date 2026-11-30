@@ -148,8 +148,9 @@ awardMedia.add("(min-width: 769px)", () => {
                 flexBasis: "0px",
             });
 
+            /* 종이 초기 상태 */
             gsap.set(awardPaper, {
-                clipPath: "inset(0 0 100% 0)",
+                clipPath: "inset(0% -50% 100% -50%)",
             });
 
             // 03. 펼쳐지는 동안 장면 고정
@@ -180,12 +181,17 @@ awardMedia.add("(min-width: 769px)", () => {
             tl.to(
                 awardPaper,
                 {
-                    clipPath: "inset(0 0 0% 0)",
+                    clipPath: "inset(0% -50% 0% -50%)",
                     duration: 1,
                     ease: "none",
                 },
                 1.7,
             );
+
+            // 06. 종이가 완전히 펼쳐지면 클리핑 해제
+            tl.set(awardPaper, {
+                clipPath: "none",
+            });
         });
 
         ScrollTrigger.refresh();
@@ -231,6 +237,6 @@ awardMedia.add("(max-width: 768px)", () => {
     });
 
     gsap.set(".award-paper", {
-        clipPath: "inset(0 0 0% 0)",
+        clipPath: "none",
     });
 });

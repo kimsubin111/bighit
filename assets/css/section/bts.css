@@ -530,6 +530,7 @@ body {
     font-family: "Pretendard";
     font-size: clamp(14px, 0.94vw, 18px);
     padding: 30px 0;
+    color: #fff;
 }
 #footer .logo_link {
     display: flex;

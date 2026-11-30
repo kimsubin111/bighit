@@ -321,7 +321,6 @@ a:hover {
 }
 
 /* TXT */
-/* TXT */
 #banner .bottom_logo2 {
     position: absolute;
     top: 50%;
@@ -412,68 +411,6 @@ a:hover {
 #banner:has(.circle_wrap:hover) .circle_wrap::after {
     animation: none;
     opacity: 0;
-}
-
-/* 터치 기기에서는 제거 */
-@media (hover: none), (pointer: coarse) {
-    #banner .circle_wrap::after {
-        display: none;
-    }
-}
-
-/* 모션 감소 설정 대응 */
-@media (prefers-reduced-motion: reduce) {
-    #banner .circle_wrap::after {
-        animation: none;
-        opacity: 0.35;
-    }
-}
-
-/* 화면 높이가 낮을 때 */
-@media (max-height: 650px) {
-    #banner .typo_bg {
-        top: 12%;
-        bottom: 105px;
-        gap: 4px;
-    }
-
-    #banner .brand_statement {
-        font-size: min(3vw, 4.5vh);
-    }
-}
-
-/* 태블릿 */
-@media (max-width: 768px) {
-    #banner .typo_bg {
-        top: 12%;
-        left: 0;
-        right: 0;
-        bottom: 110px;
-    }
-
-    #banner .brand_statement {
-        font-size: 3.8vw;
-    }
-}
-
-/* 모바일 */
-@media (max-width: 480px) {
-    #banner .typo_bg {
-        top: 15%;
-        left: 0;
-        right: 0;
-        bottom: 100px;
-
-        gap: 8px;
-    }
-
-    #banner .brand_statement {
-        font-size: 4vw;
-    }
-
-    #banner .brand_micro_track span {
-        font-size: 6px;
-    }
 }
 
 /* --- banner --- */
@@ -702,6 +639,35 @@ a:hover {
 
 /* --- text_track --- */
 
+/* 미디어 쿼리 */
+/* 터치 기기에서는 제거 */
+@media (hover: none), (pointer: coarse) {
+    #banner .circle_wrap::after {
+        display: none;
+    }
+}
+
+/* 모션 감소 설정 대응 */
+@media (prefers-reduced-motion: reduce) {
+    #banner .circle_wrap::after {
+        animation: none;
+        opacity: 0.35;
+    }
+}
+
+/* 화면 높이가 낮을 때 */
+@media (max-height: 650px) {
+    #banner .typo_bg {
+        top: 12%;
+        bottom: 105px;
+        gap: 4px;
+    }
+
+    #banner .brand_statement {
+        font-size: min(3vw, 4.5vh);
+    }
+}
+
 /* 태블릿 */
 @media (max-width: 768px) {
     #label .box::after {
@@ -712,10 +678,39 @@ a:hover {
         right: 195px;
         height: 1px;
     }
+    #banner .bottom_logo3 {
+        height: clamp(17px, 3.8vw, 28px);
+    }
+    #banner .typo_bg {
+        top: 12%;
+        left: 0;
+        right: 0;
+        bottom: 110px;
+    }
+
+    #banner .brand_statement {
+        font-size: 3.8vw;
+    }
 }
 
 /* 모바일 */
 @media (max-width: 480px) {
+    #banner .typo_bg {
+        top: 15%;
+        left: 0;
+        right: 0;
+        bottom: 100px;
+
+        gap: 8px;
+    }
+
+    #banner .brand_statement {
+        font-size: 4vw;
+    }
+
+    #banner .brand_micro_track span {
+        font-size: 6px;
+    }
     #text .content_count {
         display: flex;
         flex-direction: column;

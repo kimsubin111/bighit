@@ -469,35 +469,6 @@ body {
     max-width: none;
 }
 
-/* AWARDS - Three.js */
-@media screen and (min-width: 769px) {
-    #awards,
-    .awardReveal,
-    .award-stage,
-    .award-paper-window {
-        overflow: visible;
-    }
-
-    .award-paper {
-        overflow: visible;
-        clip-path: inset(0% -50% 100% -50%);
-    }
-
-    .award-paper canvas {
-        position: absolute;
-        display: block;
-
-        max-width: none;
-        max-height: none;
-
-        pointer-events: none;
-    }
-
-    .award-paper.is-three-ready img {
-        opacity: 0;
-    }
-}
-
 /* footer */
 #footer {
     background-color: #fff;
@@ -514,6 +485,7 @@ body {
     justify-content: space-between;
     align-items: center;
     transition: all 0.3s;
+    align-items: baseline;
 }
 #footer .group_logo a:hover {
     padding: 0 5%;
@@ -548,7 +520,7 @@ body {
 
 #footer .logo_link img {
     display: block;
-    width: clamp(55px, 11.41vw, 219px);
+    width: clamp(80px, 11.41vw, 219px);
     height: auto;
 }
 
@@ -562,6 +534,35 @@ body {
 }
 
 /* 미디어 쿼리 */
+
+/* AWARDS - Three.js */
+@media screen and (min-width: 769px) {
+    #awards,
+    .awardReveal,
+    .award-stage,
+    .award-paper-window {
+        overflow: visible;
+    }
+
+    .award-paper {
+        overflow: visible;
+        clip-path: inset(0% -50% 100% -50%);
+    }
+
+    .award-paper canvas {
+        position: absolute;
+        display: block;
+
+        max-width: none;
+        max-height: none;
+
+        pointer-events: none;
+    }
+
+    .award-paper.is-three-ready img {
+        opacity: 0;
+    }
+}
 @media (max-width: 768px) {
     .member_title h1 {
         font-size: 4.6875vw;
@@ -735,5 +736,16 @@ body {
         width: clamp(280px, 60vw, 460px);
         max-width: 100%;
         clip-path: none;
+    }
+    #footer .arrow {
+        width: clamp(30px, 6vw, 46px);
+        height: auto;
+    }
+}
+/* 모바일 */
+@media (max-width: 480px) {
+    #footer .arrow {
+        width: clamp(20px, 5vw, 24px);
+        height: auto;
     }
 }

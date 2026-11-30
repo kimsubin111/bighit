@@ -1,8 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // ========================================
-    // 1. ELEMENTS
-    // ========================================
-
     const contents = document.querySelector("#contents");
     const header = document.querySelector("#contents .contents-header");
 
@@ -20,10 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ".contents-title h1, .filter-label, .artist-tab",
     );
 
-    // ========================================
-    // 2. WATER EFFECT
-    // ========================================
-
     const water = {
         x: 0.5,
         y: 0.5,
@@ -39,10 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
         waterSpread.setAttribute("transform", `scale(${water.scale})`);
     }
 
-    // ========================================
-    // 3. TRANSITION SETTINGS
-    // ========================================
-
     const OUT_DURATION = 0.5;
     const BLACK_DURATION = 0.25;
 
@@ -51,10 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let isSwitching = false;
     let requestedTab = null;
-
-    // ========================================
-    // 4. INITIAL STATE
-    // ========================================
 
     let currentPanel = document.querySelector(".tab-panel.active");
 
@@ -71,27 +55,20 @@ document.addEventListener("DOMContentLoaded", () => {
         clearProps: "opacity,visibility,transform",
     });
 
-    // ========================================
-    // 5. GET PROJECT TEXT ELEMENTS
-    // ========================================
-
     function getTextElements(panel) {
-        return panel.querySelectorAll(".project .number, .project .info, .project .view");
-    }
+        const selector =
+            window.innerWidth <= 480
+                ? ".project .number, .project .info, .project .view, .project img"
+                : ".project .number, .project .info, .project .view";
 
-    // ========================================
-    // 6. UPDATE ACTIVE TAB
-    // ========================================
+        return panel.querySelectorAll(selector);
+    }
 
     function updateActiveTab(panel) {
         tabs.forEach((tab) => {
             tab.classList.toggle("active", tab.dataset.tab === panel.id);
         });
     }
-
-    // ========================================
-    // 7. RESET PANEL
-    // ========================================
 
     function resetPanel(panel) {
         const textElements = getTextElements(panel);
@@ -107,10 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
         panel.classList.remove("line-leaving", "line-entering");
     }
 
-    // ========================================
-    // 8. WATER RESET
-    // ========================================
-
     function hideWater() {
         bgTypos.forEach((bgTypo) => {
             bgTypo.classList.remove("active");
@@ -123,10 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
             overwrite: "auto",
         });
     }
-
-    // ========================================
-    // 9. TAB TRANSITION
-    // ========================================
 
     function switchTab(nextPanel) {
         if (!nextPanel || nextPanel === currentPanel) return;
@@ -156,10 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
             },
         });
 
-        // ----------------------------------------
-        // STEP 1. OLD SCREEN EXIT
-        // ----------------------------------------
-
         hideWater();
 
         oldPanel.classList.add("line-leaving");
@@ -188,10 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
             0,
         );
 
-        // ----------------------------------------
-        // STEP 2. SWITCH PANEL
-        // ----------------------------------------
-
         timeline.add(() => {
             oldPanel.classList.remove("active", "line-leaving");
             resetPanel(oldPanel);
@@ -219,20 +180,12 @@ document.addEventListener("DOMContentLoaded", () => {
             updateActiveTab(nextPanel);
         });
 
-        // ----------------------------------------
-        // STEP 2.5. BLACK SCREEN
-        // ----------------------------------------
-
         timeline.to(
             {},
             {
                 duration: BLACK_DURATION,
             },
         );
-
-        // ----------------------------------------
-        // STEP 3. NEW SCREEN ENTER
-        // ----------------------------------------
 
         timeline.addLabel("enter");
 
@@ -295,10 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // ========================================
-    // 10. TAB CLICK
-    // ========================================
-
     tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
             const targetId = tab.dataset.tab;
@@ -316,10 +265,6 @@ document.addEventListener("DOMContentLoaded", () => {
             switchTab(nextPanel);
         });
     });
-
-    // ========================================
-    // 11. WATER MASK MOUSE EFFECT
-    // ========================================
 
     bgTypos.forEach((bgTypo) => {
         const panel = bgTypo.closest(".tab-panel");
@@ -357,10 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     });
-
-    // ========================================
-    // 12. IRREGULAR WATER SHAPE
-    // ========================================
 
     gsap.ticker.add((time) => {
         if (!waterShape || !waterPosition || !waterSpread) return;

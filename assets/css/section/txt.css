@@ -540,35 +540,6 @@ strong {
     max-width: none;
 }
 
-/* AWARDS - Three.js */
-@media screen and (min-width: 769px) {
-    #awards,
-    .awardReveal,
-    .award-stage,
-    .award-paper-window {
-        overflow: visible;
-    }
-
-    .award-paper {
-        overflow: visible;
-        clip-path: inset(0% -50% 100% -50%);
-    }
-
-    .award-paper canvas {
-        position: absolute;
-        display: block;
-
-        max-width: none;
-        max-height: none;
-
-        pointer-events: none;
-    }
-
-    .award-paper.is-three-ready img {
-        opacity: 0;
-    }
-}
-
 /* footer */
 
 #footer {
@@ -586,6 +557,7 @@ strong {
     display: flex;
     justify-content: space-between;
     transition: all 0.3s;
+    align-items: baseline;
 }
 #footer .group_logo a:hover {
     padding: 0 5%;
@@ -621,7 +593,7 @@ strong {
 
 #footer .logo_link img {
     display: block;
-    width: clamp(55px, 11.41vw, 219px);
+    width: clamp(80px, 11.41vw, 219px);
     height: auto;
 }
 
@@ -632,6 +604,35 @@ strong {
 
 #footer .group_logo a:hover .arrow path {
     fill: #679ec9;
+}
+
+/* AWARDS - Three.js */
+@media screen and (min-width: 769px) {
+    #awards,
+    .awardReveal,
+    .award-stage,
+    .award-paper-window {
+        overflow: visible;
+    }
+
+    .award-paper {
+        overflow: visible;
+        clip-path: inset(0% -50% 100% -50%);
+    }
+
+    .award-paper canvas {
+        position: absolute;
+        display: block;
+
+        max-width: none;
+        max-height: none;
+
+        pointer-events: none;
+    }
+
+    .award-paper.is-three-ready img {
+        opacity: 0;
+    }
 }
 
 @media (max-width: 768px) {
@@ -652,7 +653,7 @@ strong {
         position: relative;
         top: auto;
         left: auto;
-        padding-bottom: 7vw;
+        padding: 7vw 0;
     }
 
     .award-title {
@@ -668,7 +669,7 @@ strong {
         top: auto;
         left: auto;
         width: 100%;
-        margin: 30px 0;
+        padding: 30px 0;
     }
 
     .award-paper {
@@ -767,13 +768,13 @@ strong {
     }
 
     .mImage_text h3 {
-        font-size: clamp(14px, 1.0417vw, 20px);
+        font-size: clamp(12px, 1.0417vw, 20px);
         font-weight: normal;
         line-height: 1;
     }
 
     .mImage_text p {
-        font-size: clamp(14px, 0.7292vw, 18px);
+        font-size: clamp(10px, 0.9375vw, 18px);
         line-height: 1;
 
         position: absolute;
@@ -803,5 +804,16 @@ strong {
     #discography .txt_discography .swiper-button-next,
     #discography .txt_discography .swiper-button-prev {
         display: none;
+    }
+    #footer .arrow {
+        width: clamp(30px, 6vw, 46px);
+        height: auto;
+    }
+}
+/* 모바일 */
+@media (max-width: 480px) {
+    #footer .arrow {
+        width: clamp(20px, 5vw, 24px);
+        height: auto;
     }
 }
